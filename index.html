@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Luxfield — Fares Ayedi</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --black:   #090909;
+      --deep:    #111111;
+      --surface: #181818;
+      --border:  #2a2a2a;
+      --muted:   #555555;
+      --silver:  #a0a0a0;
+      --white:   #f0ede8;
+      --gold:    #c9a84c;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      font-size: 15px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 28px 60px;
+      background: linear-gradient(to bottom, rgba(9,9,9,0.95) 0%, transparent 100%);
+    }
+    .nav-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 300;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--white);
+      text-decoration: none;
+    }
+    .nav-brand span { color: var(--gold); }
+    .nav-links { display: flex; gap: 40px; list-style: none; }
+    .nav-links a {
+      color: var(--silver);
+      text-decoration: none;
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--white); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: flex-start;
+      padding: 0 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 60% 80% at 70% 50%, rgba(201,168,76,0.04) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 60% at 20% 80%, rgba(201,168,76,0.03) 0%, transparent 60%);
+    }
+    .hero-line {
+      position: absolute; left: 0; top: 0; bottom: 0;
+      width: 1px; background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+      opacity: 0.3;
+    }
+    .hero-eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 32px;
+      opacity: 0;
+      animation: fadeUp 1s 0.3s forwards;
+    }
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(72px, 10vw, 140px);
+      font-weight: 300;
+      line-height: 0.9;
+      letter-spacing: -0.02em;
+      color: var(--white);
+      margin-bottom: 12px;
+      opacity: 0;
+      animation: fadeUp 1s 0.5s forwards;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold);
+    }
+    .hero-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(18px, 2.5vw, 28px);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--silver);
+      margin-bottom: 48px;
+      letter-spacing: 0.05em;
+      opacity: 0;
+      animation: fadeUp 1s 0.7s forwards;
+    }
+    .hero-tagline {
+      font-size: 16px;
+      color: var(--silver);
+      max-width: 480px;
+      line-height: 1.8;
+      margin-bottom: 56px;
+      opacity: 0;
+      animation: fadeUp 1s 0.9s forwards;
+    }
+    .hero-tagline strong { color: var(--white); font-weight: 400; }
+    .hero-cta {
+      display: flex; gap: 20px; align-items: center;
+      opacity: 0;
+      animation: fadeUp 1s 1.1s forwards;
+    }
+    .btn-primary {
+      padding: 14px 36px;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      text-decoration: none;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-primary::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: var(--gold);
+      transform: translateX(-100%);
+      transition: transform 0.3s;
+      z-index: -1;
+    }
+    .btn-primary:hover { color: var(--black); }
+    .btn-primary:hover::before { transform: translateX(0); }
+    .btn-secondary {
+      color: var(--silver);
+      text-decoration: none;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+    .btn-secondary:hover { color: var(--white); }
+
+    .hero-scroll {
+      position: absolute; bottom: 40px; left: 60px;
+      display: flex; align-items: center; gap: 16px;
+      opacity: 0;
+      animation: fadeUp 1s 1.4s forwards;
+    }
+    .hero-scroll-line {
+      width: 40px; height: 1px;
+      background: var(--muted);
+    }
+    .hero-scroll span {
+      font-size: 10px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ── ABOUT ── */
+    .section { padding: 120px 60px; }
+    .section-label {
+      font-size: 10px;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 60px;
+      display: flex; align-items: center; gap: 20px;
+    }
+    .section-label::after {
+      content: '';
+      flex: 1; max-width: 60px;
+      height: 1px; background: var(--gold); opacity: 0.4;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+    .about-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(36px, 4vw, 56px);
+      font-weight: 300;
+      line-height: 1.1;
+      color: var(--white);
+      margin-bottom: 32px;
+    }
+    .about-heading em { font-style: italic; color: var(--gold); }
+    .about-text {
+      color: var(--silver);
+      line-height: 1.9;
+      margin-bottom: 20px;
+    }
+    .about-text strong { color: var(--white); font-weight: 400; }
+
+    .about-stats {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 40px; margin-top: 20px;
+    }
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 48px;
+      font-weight: 300;
+      color: var(--white);
+      line-height: 1;
+    }
+    .stat-num span { color: var(--gold); font-size: 28px; }
+    .stat-label {
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .skills-list {
+      display: flex; flex-direction: column; gap: 24px;
+      padding-top: 8px;
+    }
+    .skill-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .skill-item:last-child { border-bottom: none; }
+    .skill-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 300;
+      color: var(--white);
+    }
+    .skill-tag {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid rgba(201,168,76,0.3);
+      padding: 4px 12px;
+    }
+
+    /* ── PROJECTS (placeholder) ── */
+    .projects { background: var(--deep); }
+    .projects-header {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      margin-bottom: 70px;
+    }
+    .projects-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(36px, 4vw, 56px);
+      font-weight: 300;
+      color: var(--white);
+      line-height: 1.1;
+    }
+    .projects-heading em { font-style: italic; color: var(--gold); }
+    .projects-note {
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      max-width: 240px;
+      text-align: right;
+      line-height: 1.6;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+    .project-card {
+      position: relative;
+      aspect-ratio: 4/5;
+      background: var(--surface);
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .project-card-inner {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column;
+      justify-content: flex-end;
+      padding: 32px;
+      background: linear-gradient(to top, rgba(9,9,9,0.9) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+    .project-card:hover .project-card-inner { opacity: 1; }
+    .project-placeholder {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      gap: 12px;
+    }
+    .project-placeholder-icon {
+      width: 48px; height: 48px;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--muted);
+      font-size: 18px;
+    }
+    .project-placeholder-text {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--border);
+    }
+    .project-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 64px;
+      font-weight: 300;
+      color: rgba(201,168,76,0.08);
+      position: absolute;
+      top: 20px; right: 24px;
+      line-height: 1;
+    }
+    .project-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      font-weight: 300;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+    .project-cat {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* ── SERVICES ── */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      margin-top: 60px;
+    }
+    .service-card {
+      background: var(--black);
+      padding: 48px 40px;
+      transition: background 0.3s;
+    }
+    .service-card:hover { background: var(--surface); }
+    .service-icon {
+      font-size: 28px;
+      margin-bottom: 24px;
+    }
+    .service-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+      font-weight: 300;
+      color: var(--white);
+      margin-bottom: 16px;
+    }
+    .service-desc {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    /* ── CONTACT ── */
+    .contact { background: var(--deep); text-align: center; }
+    .contact-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(48px, 7vw, 96px);
+      font-weight: 300;
+      color: var(--white);
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+    .contact-heading em { font-style: italic; color: var(--gold); }
+    .contact-sub {
+      color: var(--silver);
+      font-size: 15px;
+      margin-bottom: 56px;
+      max-width: 480px;
+      margin-left: auto; margin-right: auto;
+    }
+    .contact-links {
+      display: flex; justify-content: center; gap: 48px;
+      margin-bottom: 80px;
+    }
+    .contact-link {
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+      text-decoration: none;
+      transition: transform 0.3s;
+    }
+    .contact-link:hover { transform: translateY(-4px); }
+    .contact-link-label {
+      font-size: 10px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .contact-link-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      font-weight: 300;
+      color: var(--white);
+    }
+    .contact-link:hover .contact-link-value { color: var(--gold); }
+
+    .contact-divider {
+      width: 1px; height: 60px;
+      background: var(--border);
+      margin: 0 auto 60px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 32px 60px;
+      border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .footer-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px;
+      font-weight: 300;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+    }
+    .footer-brand span { color: var(--gold); }
+    .footer-copy {
+      font-size: 11px;
+      color: var(--border);
+      letter-spacing: 0.1em;
+    }
+    .footer-social {
+      display: flex; gap: 24px;
+    }
+    .footer-social a {
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .footer-social a:hover { color: var(--gold); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 24px 28px; }
+      .nav-links { display: none; }
+      .hero { padding: 0 28px; }
+      .section { padding: 80px 28px; }
+      .about-grid { grid-template-columns: 1fr; gap: 48px; }
+      .projects-grid { grid-template-columns: 1fr 1fr; }
+      .services-grid { grid-template-columns: 1fr; }
+      footer { flex-direction: column; gap: 20px; text-align: center; padding: 32px 28px; }
+      .contact-links { flex-direction: column; gap: 32px; }
+      .hero-scroll { left: 28px; }
+    }
+    @media (max-width: 560px) {
+      .projects-grid { grid-template-columns: 1fr; }
+      .about-stats { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-brand">Lux<span>field</span></a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-line"></div>
+    <p class="hero-eyebrow">Luxfield — Visual Storytelling</p>
+    <h1 class="hero-title">Your Story<br>Deserves to<br>Look Like a <em>Film</em></h1>
+    <p class="hero-name">— Fares Ayedi, Filmmaker</p>
+    <p class="hero-tagline">
+      I craft <strong>cinematic visuals</strong> that make audiences feel — not just watch.<br>
+      Short films · Music videos · Color grading
+    </p>
+    <div class="hero-cta">
+      <a href="#work" class="btn-primary">See My Work</a>
+      <a href="#contact" class="btn-secondary">Let's Collaborate →</a>
+    </div>
+    <div class="hero-scroll">
+      <div class="hero-scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <p class="section-label">About</p>
+    <div class="about-grid">
+      <div>
+        <h2 class="about-heading">Filmmaker.<br><em>Colorist.</em><br>Storyteller.</h2>
+        <p class="about-text">
+          I'm <strong>Fares Ayedi</strong>, the filmmaker behind Luxfield — a creative studio built on one belief: 
+          every story, no matter how small, deserves to be told with the visual language of cinema.
+        </p>
+        <p class="about-text">
+          From the first frame to the final color grade, I obsess over every detail. 
+          My work spans <strong>short films, music videos,</strong> and <strong>cinematic color grading</strong> — 
+          always pushing for the look and feeling that makes a viewer stop scrolling.
+        </p>
+        <p class="about-text">
+          Based in North Africa, working worldwide.
+        </p>
+      </div>
+      <div>
+        <div class="about-stats">
+          <div>
+            <div class="stat-num">∞<span></span></div>
+            <div class="stat-label">Stories to Tell</div>
+          </div>
+          <div>
+            <div class="stat-num">1<span>vision</span></div>
+            <div class="stat-label">Cinematic Excellence</div>
+          </div>
+        </div>
+        <div style="margin-top: 48px;">
+          <div class="skills-list">
+            <div class="skill-item">
+              <span class="skill-name">Cinematography</span>
+              <span class="skill-tag">Camera</span>
+            </div>
+            <div class="skill-item">
+              <span class="skill-name">Color Grading</span>
+              <span class="skill-tag">DaVinci Resolve</span>
+            </div>
+            <div class="skill-item">
+              <span class="skill-name">Short Films</span>
+              <span class="skill-tag">Direction</span>
+            </div>
+            <div class="skill-item">
+              <span class="skill-name">Music Videos</span>
+              <span class="skill-tag">Production</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="section projects" id="work">
+    <div class="projects-header">
+      <h2 class="projects-heading">Selected<br><em>Work</em></h2>
+      <p class="projects-note">Projects coming soon — check back or reach out to discuss your vision.</p>
+    </div>
+    <div class="projects-grid">
+      <!-- Card 1 -->
+      <div class="project-card">
+        <div class="project-num">01</div>
+        <div class="project-placeholder">
+          <div class="project-placeholder-icon">▶</div>
+          <span class="project-placeholder-text">Coming Soon</span>
+        </div>
+        <div class="project-card-inner">
+          <p class="project-title">Project Title</p>
+          <p class="project-cat">Short Film</p>
+        </div>
+      </div>
+      <!-- Card 2 -->
+      <div class="project-card">
+        <div class="project-num">02</div>
+        <div class="project-placeholder">
+          <div class="project-placeholder-icon">▶</div>
+          <span class="project-placeholder-text">Coming Soon</span>
+        </div>
+        <div class="project-card-inner">
+          <p class="project-title">Project Title</p>
+          <p class="project-cat">Music Video</p>
+        </div>
+      </div>
+      <!-- Card 3 -->
+      <div class="project-card">
+        <div class="project-num">03</div>
+        <div class="project-placeholder">
+          <div class="project-placeholder-icon">▶</div>
+          <span class="project-placeholder-text">Coming Soon</span>
+        </div>
+        <div class="project-card-inner">
+          <p class="project-title">Project Title</p>
+          <p class="project-cat">Color Grading</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section" id="services">
+    <p class="section-label">What I Do</p>
+    <h2 style="font-family:'Cormorant Garamond',serif; font-size:clamp(32px,4vw,52px); font-weight:300; color:var(--white); line-height:1.1;">
+      Every frame is a <em style="font-style:italic;color:var(--gold);">decision.</em>
+    </h2>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🎬</div>
+        <h3 class="service-title">Short Films</h3>
+        <p class="service-desc">From script to screen — I direct and shoot narrative short films with a cinematic eye and a storyteller's heart. Your vision, elevated.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🎵</div>
+        <h3 class="service-title">Music Videos</h3>
+        <p class="service-desc">Visual stories that amplify your music. I translate sound into imagery — creating videos that artists are proud to share forever.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🎨</div>
+        <h3 class="service-title">Color Grading</h3>
+        <p class="service-desc">Professional color grading in DaVinci Resolve. From raw footage to a finished cinematic look — I give your project the color it deserves.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section contact" id="contact">
+    <p class="section-label" style="justify-content:center;">Contact</p>
+    <h2 class="contact-heading">Let's Make<br>Something <em>Real</em></h2>
+    <p class="contact-sub">Have a project in mind? I'd love to hear about it. Reach out and let's create something cinematic together.</p>
+    <div class="contact-links">
+      <a href="https://instagram.com/fares_ayedii" target="_blank" class="contact-link">
+        <span class="contact-link-label">Personal</span>
+        <span class="contact-link-value">@fares_ayedii</span>
+      </a>
+      <a href="https://instagram.com/luxfield_concept" target="_blank" class="contact-link">
+        <span class="contact-link-label">Studio</span>
+        <span class="contact-link-value">@luxfield_concept</span>
+      </a>
+    </div>
+    <div class="contact-divider"></div>
+    <a href="https://instagram.com/luxfield_concept" target="_blank" class="btn-primary">Start a Project</a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-brand">Lux<span>field</span></div>
+    <div class="footer-copy">© 2025 Fares Ayedi — All rights reserved</div>
+    <div class="footer-social">
+      <a href="https://instagram.com/fares_ayedii" target="_blank">Fares</a>
+      <a href="https://instagram.com/luxfield_concept" target="_blank">Luxfield</a>
+    </div>
+  </footer>
+
+</body>
+</html>
